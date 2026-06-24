@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel ="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="drag_overlay">
+            <div>
+                🚀 Drop Travel CSV file here to analyze instantly
+            </div>
+    </div>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    W
+                </div>
+                <span class="logo-text">
+                       Wandelytics
+                </span>
+            </div>
+        <ul class="nav-menu">
+            <li>
+            <a class="nav-item active" data-view="dashboard" id="nav-dashboard">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                Dashboard
+            </a>
+            </li>
+            <li>
+            <a class="nav-item" data-view="table" id="nav-table">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                Data Table
+            </a>
+            </li>
+            <li>
+            <a class="nav-item" data-view="insights" id="nav-insights">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                Automated Insights
+            </a>
+            </li>
+        </ul>
+        <div class="config-card glass-card" style="margin-top: auto; padding: 1.25rem;">
+            <div class="config-card glass-card" style="font-size: 1rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">
+                Filters
+            </div> 
+            <div id="filter-container" style="display: flex; flex-direction: column; gap: 1rem;">
+            </div>
+        </div>
+        </aside> 
+        <main class="main-content">
+            <header class="content-header">
+                <div class="header-title-container">
+                    <h1 id="view-title">Travel Trends Explorer</h1>
+                    <p id="view-subtitle">Interactive exploratory analytics on global tourism economics</p>
+                </div>
+                    <div class="header-actions">
+                        <select id="dataset-select" class="custom-select">
+                        <option value="tourism">🌍 Global Tourism Economics</option>
+                        <option value="flight">✈️ Flight Pricing & Delays</option>
+                        <option value="hotel">🏨 Hotel Reviews & Sentiment</option>
+                        </select>
+                    </div>
+                <div class="upload-btn-wrapper">
+                    <button class="btn-premium">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    Upload Travel CSV
+                    </button>
+                    <input type="file" id="file-upload" accept=".csv" />
+                </div>    
+            </header>
+        <section id="dashboard-view" class="view-panel active">
+        
+        <!-- Summary Stats Grid -->
+        <div class="stats-grid">
+          <div class="glass-card stat-card">
+            <span class="stat-title" id="stat1-title">Total Records</span>
+            <span class="stat-value" id="stat1-value">0</span>
+            <span class="stat-desc" id="stat1-desc">Gathering dataset data...</span>
+          </div>
+          <div class="glass-card stat-card">
+            <span class="stat-title" id="stat2-title">Average Metric</span>
+            <span class="stat-value" id="stat2-value">0</span>
+            <span class="stat-desc" id="stat2-desc">Computing mean values...</span>
+          </div>
+          <div class="glass-card stat-card">
+            <span class="stat-title" id="stat3-title">Max Value</span>
+            <span class="stat-value" id="stat3-value">0</span>
+            <span class="stat-desc" id="stat3-desc">Scanning maximum range...</span>
+          </div>
+          <div class="glass-card stat-card">
+            <span class="stat-title" id="stat4-title">Key Ratio</span>
+            <span class="stat-value" id="stat4-value">0</span>
+            <span class="stat-desc" id="stat4-desc">Correlating key attributes...</span>
+          </div>
+        </div>
+
+        <!-- Chart Workspace & Interactive parameters -->
+        <div class="visuals-grid">
+          <div class="glass-card chart-card">
+            <div class="chart-header">
+              <h2 class="chart-title">Visual Trend Analysis</h2>
+              <div class="chart-controls">
+                <button class="chart-btn active" data-type="bar">Bar</button>
+                <button class="chart-btn" data-type="line">Line</button>
+                <button class="chart-btn" data-type="scatter">Scatter</button>
+                <button class="chart-btn" data-type="radar">Radar</button>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="analytics-chart"></canvas>
+            </div>
+          </div>
+
+            <!-- Chart Mapping Configuration -->
+            <div class="glass-card config-card">
+                <h2 class="config-title">Mapping Variables</h2>
+                
+                <div class="form-group">
+                <label class="form-label" for="x-select">X-Axis Column</label>
+                <select id="x-select" class="form-select">
+                    <!-- Populated dynamically -->
+                </select>
+                </div>
+
+                <div class="form-group">
+                <label class="form-label" for="y-select">Y-Axis Column (Metric)</label>
+                <select id="y-select" class="form-select">
+                    <!-- Populated dynamically -->
+                </select>
+                </div>
+
+                <div class="form-group">
+                <label class="form-label" for="group-select">Series (Color Coding)</label>
+                <select id="group-select" class="form-select">
+                    <option value="">None (Single Series)</option>
+                    <!-- Populated dynamically -->
+                </select>
+                </div>
+
+                <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border-glass);">
+                <p style="color: var(--text-muted); font-size: 0.8rem; line-height: 1.4;">
+                    💡 <strong>Tip:</strong> Select different variables to plot relationships. Use <em>Scatter</em> charts to search for direct numeric correlation patterns.
+                </p>
+                </div>
+            </div>
+        </div>
+        </section>
+        <section id="table-view" class="view-panel">
+        <div class="glass-card table-card">
+          <div class="table-header">
+            <h2 class="config-title">Travel Dataset Explorer</h2>
+            <input type="text" id="table-search" placeholder="🔍 Search records..." class="search-input" />
+          </div>
+
+          <!-- Table Wrapper -->
+          <div class="table-wrapper">
+            <table class="premium-table">
+              <thead>
+                <tr id="table-headers">
+                  <!-- Generated dynamic headers -->
+                </tr>
+              </thead>
+              <tbody id="table-body">
+                <!-- Table entries -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Bar -->
+          <div class="pagination-container">
+            <span id="table-info">Showing 0 to 0 of 0 records</span>
+            <div class="pagination-btn-group">
+              <button class="pagination-btn" id="prev-page" title="Previous page">◀</button>
+              <div id="page-numbers" style="display: flex; gap: 0.35rem;"></div>
+              <button class="pagination-btn" id="next-page" title="Next page">▶</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- View 3: AI Travel Insights -->
+      <section id="insights-view" class="view-panel">
+        <div class="visuals-grid" style="grid-template-columns: 3fr 2fr;">
+          
+          <!-- Automated Heuristics List -->
+          <div class="insights-container">
+            <h2 class="config-title" style="margin-bottom: 0.5rem;">Analytical Findings & Patterns</h2>
+            <div id="insights-list" style="display: flex; flex-direction: column; gap: 1rem;">
+              <!-- Dynamic heuristic cards -->
+            </div>
+          </div>
+
+          <!-- Pearson Correlation Matrix heatmap -->
+          <div class="glass-card matrix-container">
+            <h2 class="config-title" id="matrix-title">Correlation Matrix (r)</h2>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">
+              Values approach <strong>1.0</strong> for positive correlations, <strong>-1.0</strong> for negative correlations, and <strong>0</strong> for no linear relationship.
+            </p>
+            <div id="matrix-header" style="margin-top: 1rem;"></div>
+            <div id="correlation-matrix" class="correlation-matrix">
+              <!-- Heatmap elements -->
+            </div>
+          </div>
+        </div>
+      </section>
+        </main>
+    </div>
+    <!-- Chart.js CDN for interactive visual graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="app.js"></script>    
+</body>
+</html>
